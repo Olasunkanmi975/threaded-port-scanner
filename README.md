@@ -1,5 +1,6 @@
 # Multi-Threaded Port Scanner & Banner Grabber
 
+[![CI](https://github.com/Olasunkanmi975/threaded-port-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Olasunkanmi975/threaded-port-scanner/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib)-10B981?style=flat-square)](https://docs.python.org/3/library/)
 [![Reports](https://img.shields.io/badge/Export-JSON%20%7C%20CSV-0EA5E9?style=flat-square)](#)
