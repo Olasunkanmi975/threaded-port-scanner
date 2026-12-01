@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "threaded-port-scanner"
+version = "1.1.0"
+description = "Zero-dependency multi-threaded TCP port scanner, service banner grabber, and JSON/CSV audit reporter."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Abubakar Olasunkanmi Kamarudeen" }]
+dependencies = []
+
+[project.scripts]
+threaded-port-scanner = "port_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
