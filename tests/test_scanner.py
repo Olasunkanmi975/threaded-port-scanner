@@ -46,6 +46,28 @@ class TestPortScanner(unittest.TestCase):
         self.assertEqual(len(parse_ports("top1000")), 1000)
         self.assertEqual(parse_targets("192.168.10.0/30"), ["192.168.10.1", "192.168.10.2"])
 
+    def test_cli_exclude_ports_filters_target(self):
+        from port_scanner.cli import main as cli_main
+
+        srv = _BannerServer(b"220 test-ftp-banner\r\n")
+        srv.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                jout = Path(tmp) / "excluded.json"
+                code = cli_main([
+                    "127.0.0.1",
+                    "-p", f"{srv.port},{srv.port + 1}",
+                    "--exclude-ports", str(srv.port),
+                    "--timeout", "0.2",
+                    "--json", str(jout),
+                ])
+                self.assertEqual(code, 0)
+                data = json.loads(jout.read_text(encoding="utf-8"))
+                self.assertEqual(data["ports_scanned_per_host"], 1)
+                self.assertNotIn(srv.port, [f["port"] for f in data["findings"]])
+        finally:
+            srv.stop()
+
     def test_concurrent_scan_banner_grab_and_exports(self):
         srv = _BannerServer(b"SSH-2.0-OpenSSH_9.6p1 Ubuntu-lab\r\n")
         srv.start()

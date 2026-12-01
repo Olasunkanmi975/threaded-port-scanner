@@ -23,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Ports to scan: 'common', 'top1000', or range/list like '22,80,443,8000-8100' (default: common)",
     )
     parser.add_argument("-t", "--threads", type=int, default=120, help="Concurrent worker threads (default: 120)")
+    parser.add_argument("--exclude-ports", help="Comma-separated ports or ranges to exclude from scan")
     parser.add_argument("--timeout", type=float, default=0.5, help="Socket connect timeout in seconds (default: 0.5)")
     parser.add_argument("--no-banner", action="store_true", help="Disable banner grabbing for faster discovery")
     parser.add_argument("--json", dest="json_out", help="Write structured JSON audit report to path")
@@ -35,6 +36,11 @@ def main(argv: List[str] | None = None) -> int:
     try:
         targets = parse_targets(args.target)
         ports = parse_ports(args.ports)
+        if args.exclude_ports:
+            excluded = set(parse_ports(args.exclude_ports))
+            ports = [p for p in ports if p not in excluded]
+            if not ports:
+                raise ValueError("All ports were excluded; nothing left to scan.")
     except Exception as exc:
         print(f"[-] Invalid target or port specification: {exc}", file=sys.stderr)
         return 2
